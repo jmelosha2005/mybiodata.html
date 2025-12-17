@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bio Data</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            margin: 20px;
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+        form, #result {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            max-width: 600px;
+            margin: auto;
+        }
+        label {
+            font-weight: bold;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0 15px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 15px;
+            margin-right: 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+
+<h2>My Full Bio Data</h2>
+
+<form id="biodataForm" onsubmit="submitData(event)">
+
+    <label>Full Name:</label>
+    <input type="text" id="name" required>
+
+    <label>Age:</label>
+    <input type="number" id="age" required>
+
+    <label>Mobile Number:</label>
+    <input type="text" id="mobileno" required>
+
+    <label>Email:</label>
+    <input type="email" id="email" required>
+
+    <label>Gender:</label>
+    <select id="gender" required>
+        <option value="">Select Gender</option>
+        <option>Male</option>
+        <option>Female</option>
+        <option>Other</option>
+    </select>
+
+    <label>Mother's Name:</label>
+    <input type="text" id="mothername">
+
+    <label>Father's Name:</label>
+    <input type="text" id="fathername">
+
+    <label>Address:</label>
+    <textarea id="address"></textarea>
+
+    <label>Highest Education:</label>
+    <input type="text" id="education">
+
+    <label>Skills:</label>
+    <textarea id="skill"></textarea>
+
+    <label>Blood Group:</label>
+    <input type="text" id="bloodgroup">
+
+    <label>Siblings:</label>
+    <input type="text" id="siblings">
+
+    <label>Hobbies:</label>
+    <textarea id="hobbies"></textarea>
+
+    <label>Date of Birth:</label>
+    <input type="date" id="dob">
+
+    <br><br>
+
+    <button type="submit">Submit</button>
+    <button type="button" onclick="downloadPDF()">Download</button>
+
+</form>
+
+<br>
+
+<div id="result"></div>
+
+<script>
+function submitData(event) {
+    event.preventDefault();
+
+    document.getElementById("result").innerHTML = `
+        <h2>Biodata</h2>
+        <p><b>Name:</b> ${name.value}</p>
+        <p><b>Age:</b> ${age.value}</p>
+        <p><b>Mobile:</b> ${mobileno.value}</p>
+        <p><b>Email:</b> ${email.value}</p>
+        <p><b>Gender:</b> ${gender.value}</p>
+        <p><b>Mother Name:</b> ${mothername.value}</p>
+        <p><b>Father Name:</b> ${fathername.value}</p>
+        <p><b>Address:</b> ${address.value}</p>
+        <p><b>Education:</b> ${education.value}</p>
+        <p><b>Skills:</b> ${skill.value}</p>
+        <p><b>Blood Group:</b> ${bloodgroup.value}</p>
+        <p><b>Siblings:</b> ${siblings.value}</p>
+        <p><b>Hobbies:</b> ${hobbies.value}</p>
+        <p><b>DOB:</b> ${dob.value}</p>
+    `;
+}
+
+function downloadPDF() {
+    if (document.getElementById("result").innerHTML === "") {
+        alert("First submit the form!");
+        return;
+    }
+
+    var content = document.getElementById("result").innerText;
+    var blob = new Blob([content], { type: "text/plain" });
+    var link = document.createElement("a");
+
+    link.href = URL.createObjectURL(blob);
+    link.download = "My_Biodata.txt";
+    link.click();
+}
+</script>
+
+</body>
+</html>
